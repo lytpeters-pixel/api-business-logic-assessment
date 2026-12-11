@@ -1,19 +1,23 @@
 Python 3.9.6
 test_concurrent_distinct_approvals_make_one_state_transition (test_workflow.WorkflowTests) ... ok
 test_control_matrix_reproduces (test_workflow.WorkflowTests) ... ok
+test_disallowed_operation_is_denied_before_invoice_validation (test_workflow.WorkflowTests) ... ok
 test_invalid_amount_or_unknown_role_cannot_write_state (test_workflow.WorkflowTests) ... ok
+test_object_scope_denials_match_missing_invoice (test_workflow.WorkflowTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.000s
+Ran 5 tests in 0.000s
 
 OK
 
 Python 3.12.16
 test_concurrent_distinct_approvals_make_one_state_transition (test_workflow.WorkflowTests.test_concurrent_distinct_approvals_make_one_state_transition) ... ok
 test_control_matrix_reproduces (test_workflow.WorkflowTests.test_control_matrix_reproduces) ... ok
+test_disallowed_operation_is_denied_before_invoice_validation (test_workflow.WorkflowTests.test_disallowed_operation_is_denied_before_invoice_validation) ... ok
 test_invalid_amount_or_unknown_role_cannot_write_state (test_workflow.WorkflowTests.test_invalid_amount_or_unknown_role_cannot_write_state) ... ok
+test_object_scope_denials_match_missing_invoice (test_workflow.WorkflowTests.test_object_scope_denials_match_missing_invoice) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.000s
+Ran 5 tests in 0.000s
 
 OK
