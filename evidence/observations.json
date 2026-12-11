@@ -1,0 +1,50 @@
+[
+  {
+    "case": "approval_before_submission",
+    "expected": 409,
+    "observed": 409,
+    "result": "state_conflict"
+  },
+  {
+    "case": "approved_balance_required",
+    "expected": 409,
+    "observed": 409,
+    "result": "balance_conflict"
+  },
+  {
+    "case": "owner_submits",
+    "expected": 200,
+    "observed": 200,
+    "result": "submitted"
+  },
+  {
+    "case": "owner_cannot_approve",
+    "expected": 403,
+    "observed": 403,
+    "result": "role_denied"
+  },
+  {
+    "case": "independent_reviewer_approves",
+    "expected": 200,
+    "observed": 200,
+    "result": "approved"
+  },
+  {
+    "case": "exact_retry_returns_same_receipt",
+    "expected": 200,
+    "observed": 200,
+    "result": "approved"
+  },
+  {
+    "case": "changed_retry_conflicts",
+    "expected": 409,
+    "observed": 409,
+    "result": "operation_id_conflict"
+  },
+  {
+    "case": "new_operation_cannot_repeat_transition",
+    "expected": 409,
+    "observed": 409,
+    "result": "state_conflict"
+  }
+]

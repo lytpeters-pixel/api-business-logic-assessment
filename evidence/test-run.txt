@@ -1,0 +1,19 @@
+Python 3.9.6
+test_concurrent_distinct_approvals_make_one_state_transition (test_workflow.WorkflowTests) ... ok
+test_control_matrix_reproduces (test_workflow.WorkflowTests) ... ok
+test_invalid_amount_or_unknown_role_cannot_write_state (test_workflow.WorkflowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+Python 3.12.16
+test_concurrent_distinct_approvals_make_one_state_transition (test_workflow.WorkflowTests.test_concurrent_distinct_approvals_make_one_state_transition) ... ok
+test_control_matrix_reproduces (test_workflow.WorkflowTests.test_control_matrix_reproduces) ... ok
+test_invalid_amount_or_unknown_role_cannot_write_state (test_workflow.WorkflowTests.test_invalid_amount_or_unknown_role_cannot_write_state) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
