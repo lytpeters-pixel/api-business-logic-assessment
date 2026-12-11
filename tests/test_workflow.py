@@ -2,7 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 import unittest
 
 from workflow.__main__ import collect
-from workflow.ledger import Ledger
+from workflow.ledger import Invoice, Ledger
 
 
 class WorkflowTests(unittest.TestCase):
@@ -25,3 +25,24 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(ledger.apply("writer", "demo-001", "submit", True, "id"), (400, "invalid_request"))
         self.assertEqual(ledger.apply("unknown", "demo-001", "submit", 2800, "id"), (403, "role_denied"))
         self.assertEqual(ledger.invoices["demo-001"].state, "draft")
+
+
+    def test_disallowed_operation_is_denied_before_invoice_validation(self):
+        ledger = Ledger()
+        for invoice, cents in [("demo-001", 2800), ("demo-001", 2900), ("absent", 2800)]:
+            with self.subTest(invoice=invoice, cents=cents):
+                decision = ledger.apply("writer", invoice, "approve", cents, "role-check")
+                self.assertEqual(decision, (403, "role_denied"))
+        self.assertEqual(ledger.invoices["demo-001"].state, "draft")
+        self.assertEqual(ledger.receipts, {})
+
+    def test_object_scope_denials_match_missing_invoice(self):
+        ledger = Ledger()
+        ledger.invoices["reviewer-fixture"] = Invoice("reviewer", 2900, "submitted")
+        for actor, operation in [("writer", "submit"), ("reviewer", "approve")]:
+            for invoice in ["reviewer-fixture", "absent"]:
+                with self.subTest(actor=actor, invoice=invoice):
+                    decision = ledger.apply(actor, invoice, operation, 2800, "scope-check")
+                    self.assertEqual(decision, (404, "invoice_missing"))
+        self.assertEqual(ledger.invoices["reviewer-fixture"].state, "submitted")
+        self.assertEqual(ledger.receipts, {})
