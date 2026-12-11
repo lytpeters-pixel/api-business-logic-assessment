@@ -22,7 +22,11 @@ stateDiagram-v2
     Submitted --> Approved: Separate reviewer approves
 ```
 
-An exact successful retry returns the original receipt. A changed command under the same actor and operation ID conflicts. A distinct operation cannot reapply an already completed transition. In production, receipt storage and the state transition need a shared database transaction and unique constraints. The model has no external payment system, service authentication, persistence, or cross-process locking.
+The operation role is checked before invoice lookup. Within the lock, an out-of-scope invoice and a missing invoice produce the same response. Balance, state and retry details are evaluated only after the actor is authorized. An exact successful retry returns the original receipt while the actor retains access. A changed command under the same actor and operation ID conflicts. A distinct operation cannot reapply an already completed transition. In production, receipt storage and the state transition need a shared database transaction and unique constraints. The model has no external payment system, service authentication, persistence, or cross-process locking.
+
+## Authorization ordering regression
+
+The tests verify the same role denial for all denied operations and the same object response for an out-of-scope or absent invoice. They also verify that denied requests leave the invoice and receipt store unchanged. Run the [suite](tests/test_workflow.py) with the command above and review the [recorded run](evidence/test-run.txt).
 
 ## Provenance
 
